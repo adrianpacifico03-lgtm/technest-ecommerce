@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | TECHNEST</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">TECHNEST</a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a class="active" href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <button type="button" class="btn btn-outline" onclick="toggleCart()">
+          Cart (<span id="cart-count">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <h1 class="section-title">About TECHNEST</h1>
+      <p style="color:var(--muted); max-width:68ch;">
+        TECHNEST focuses on practical, everyday workspace and mobile carry accessories—phone stands, padded laptop sleeves,
+        braided fast-charging cables, XL desk pads, and modular organizer pouches.
+      </p>
+
+      <div class="grid" style="margin-top:1.5rem;">
+        <article class="card">
+          <div class="card-body">
+            <div class="card-meta">Checkout</div>
+            <h2 class="card-title">Direct GCash Payment</h2>
+            <p class="card-text">
+              Send your exact cart total directly via GCash QR or account number, enter your reference or sender details,
+              and confirm your order so we can verify payment and prepare dispatch.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="card-meta">Transparency</div>
+            <h2 class="card-title">Live Order Tracking</h2>
+            <p class="card-text">
+              Every order receives an Order ID (such as ORD-123456) that you can look up anytime on the home page
+              Order Tracker to check verification and fulfillment progress.
+            </p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <div class="card-meta">Architecture</div>
+            <h2 class="card-title">Modular Store Data</h2>
+            <p class="card-text">
+              Catalog items, orders, reviews, and messages stay organized and easy to maintain across a clean web frontend
+              and serverless API layer.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Shopping Cart">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+      <h2 style="margin:0; font-size:1.2rem;">Your Cart</h2>
+      <button type="button" class="btn btn-outline" onclick="toggleCart()">Close</button>
+    </div>
+
+    <div id="cart-list"></div>
+
+    <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.05rem; padding-top:0.5rem;">
+      <span>Total</span>
+      <span id="cart-total">₱0.00</span>
+    </div>
+
+    <div id="direct-gcash-box"></div>
+
+    <form class="checkout-fields" onsubmit="checkoutWithGcash(event)">
+      <input id="cust-name" type="text" placeholder="Full Name" required />
+      <input id="cust-email" type="email" placeholder="Email Address" required />
+      <input id="cust-phone" type="tel" placeholder="Mobile Number (09...)" required />
+      <input id="cust-address" type="text" placeholder="Delivery Address" required />
+      <button id="gcash-pay-btn" type="submit" class="btn">I Have Paid via GCash</button>
+    </form>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      TECHNEST Storefront &bull; Direct GCash Checkout
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/ai-assistant.js"></script>
+</body>
+</html>
